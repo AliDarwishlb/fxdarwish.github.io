@@ -778,6 +778,22 @@ body.ready .ye-pill{opacity:1;transform:none}
 .lang:hover{border-color:var(--blue-3);color:var(--blue-3)}
 .mmenu .m-lang{font-size:18px;color:var(--muted);margin-top:8px}
 
+/* ═══ HERO v2 ═══ */
+/* hide the small label while the year-end pill is showing */
+.hero .ye-pill:not(.ye-over) ~ .eyebrow{display:none}
+/* shorter story scroll (was 260svh) */
+.story{height:calc(var(--vh,1vh)*180);height:180svh}
+@media(min-width:1024px){
+  .hero{align-items:flex-start;text-align:start;padding-inline:max(30px,calc((100vw - var(--maxw))/2 + 30px))}
+  .hero .h1{font-size:clamp(64px,7.4vw,112px);max-width:7.5em}
+  .hero .sub{max-width:29em}
+  .hero-cta,.hero-trust{justify-content:flex-start}
+  .hero::before{background:radial-gradient(ellipse 52% 58% at 30% 50%,rgba(7,13,32,.7) 0%,rgba(7,13,32,.55) 40%,transparent 75%)}
+  [dir="rtl"] .hero::before{background:radial-gradient(ellipse 52% 58% at 70% 50%,rgba(7,13,32,.7) 0%,rgba(7,13,32,.55) 40%,transparent 75%)}
+  [data-theme="light"] .hero::before{background:radial-gradient(ellipse 52% 58% at 30% 50%,rgba(234,240,251,.78) 0%,rgba(234,240,251,.6) 40%,transparent 76%)}
+  [data-theme="light"][dir="rtl"] .hero::before{background:radial-gradient(ellipse 52% 58% at 70% 50%,rgba(234,240,251,.78) 0%,rgba(234,240,251,.6) 40%,transparent 76%)}
+}
+
 /* ═══ ARABIC / RTL ═══ */
 html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Manrope',sans-serif;line-height:1.75}
 html[lang="ar"] *{letter-spacing:0!important}
@@ -1371,6 +1387,8 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     clock=new THREE.Clock();
   }
 
+  /* split hero on wide screens: logo sits beside the headline instead of behind it */
+  function heroX(){ var w=VW(); if(w<1024) return 0; var visH=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)); var visW=visH*camera.aspect; return (document.documentElement.dir==='rtl'?-1:1)*visW*0.24*(1-esp); }
   function fitCamera(){
     var portrait=VH()>VW();
     camera.position.set(0,0,portrait?5.7:4.4);
@@ -1394,7 +1412,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('pointermove',function(e){ if(e.pointerType==='touch')return; tmx=(e.clientX/window.innerWidth-0.5); tmy=(e.clientY/window.innerHeight-0.5); });
   function onOrient(e){ if(e.gamma==null)return; tmx=Math.max(-1,Math.min(1,e.gamma/40)); tmy=Math.max(-1,Math.min(1,(e.beta-40)/40)); }
-  if(isMobile){ window.addEventListener('touchstart',function once(){ try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')window.addEventListener('deviceorientation',onOrient);}).catch(function(){}); } else { window.addEventListener('deviceorientation',onOrient); } }catch(e){} window.removeEventListener('touchstart',once); },{passive:true}); }
+  /* phone tilt removed: it triggered an iOS motion-permission prompt */
 
   var beats=[].slice.call(document.querySelectorAll('.beat'));
   var storyEl=document.getElementById('story');
@@ -1410,6 +1428,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     var t=clock.getElapsedTime();
     esp+=(sp-esp)*0.06;
     mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+    mark.position.x+=((heroX())-mark.position.x)*0.08;
     if(!reduced){ mark.rotation.y=t*0.18+mx*0.7; mark.position.y=Math.sin(t*0.9)*0.05 - esp*0.4; }
     else { mark.rotation.y=mx*0.7; mark.position.y=-esp*0.4; }
     mark.rotation.x=my*0.4 + (reduced?0:Math.sin(t*0.6)*0.05);
