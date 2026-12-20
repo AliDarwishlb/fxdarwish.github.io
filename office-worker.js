@@ -28,7 +28,7 @@ const BRAND = `FXDARWISH brand rules (always follow):
 - Never reveal the core strategy criteria (for example how to tell which highs/lows hold liquidity). That stays inside the paid course. Keep public content surface-level on such topics.
 - Do not mention ICT, Inner Circle Trader, Smart Money Concepts or SMC in public-facing text.
 - Soft calls to action only: follow FXDARWISH, "this is what we teach in our community and course". Never "not for you unless enrolled".
-- Audience: Arabic- and English-speaking traders in the Gulf and Levant. Arabic-first with English technical terms (liquidity sweep, FVG, order block, CHoCH, BOS, market structure, NY session) left in English.
+- Audience: Arabic- and English-speaking traders in the Gulf and Levant. Arabic-first with English technical terms (liquidity sweep, liquidity pool, liquidity void, trap, false move, structure shift, market structure, NY session) left in English.
 - Reply in the language of the task. If the task is in Arabic, write natural Gulf/Levant-friendly Arabic, not stiff formal Arabic.`;
 
 const AGENTS = {

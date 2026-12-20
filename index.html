@@ -731,6 +731,10 @@ body.ready .ye-pill{opacity:1;transform:none}
 .fc-cta .btn-wa{background:#22c15e;border-color:#22c15e;box-shadow:0 14px 40px -14px rgba(34,193,94,.6)}
 .fc-cta .btn-wa:hover{box-shadow:0 22px 50px -14px rgba(34,193,94,.6)}
 .fc-cta small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);letter-spacing:.03em}
+.desk-tag{color:var(--blue-3);background:rgba(45,107,228,.12);border-color:rgba(91,141,239,.35)}
+.desk-dot{width:7px;height:7px;border-radius:50%;background:var(--blue-3);box-shadow:0 0 10px var(--blue-3)}
+.desk-price{margin-top:22px;font-size:15px;color:var(--muted)}.desk-price b{font-family:'Montserrat',sans-serif;font-size:30px;color:var(--ink);margin-right:4px}
+.fc-doc .pg.desk-vid{width:min(100%,300px);border-radius:26px}.desk-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#050a1a}
 .fc-doc{position:relative;perspective:1200px;display:flex;justify-content:center}
 .fc-doc .pg{position:relative;width:min(100%,360px);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
   transform:rotateY(-14deg) rotateX(6deg) rotateZ(2deg);transform-style:preserve-3d;transition:transform .7s var(--ease);
@@ -868,7 +872,7 @@ body.ready .ye-pill{opacity:1;transform:none}
         <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
       </svg>
     </a>
-    <nav class="main"><a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a><a href="#connect">Contact</a></nav>
+    <nav class="main"><a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="desk/">FXD Desk</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a><a href="#connect">Contact</a></nav>
     <div class="hact">
       <a class="lang" href="ar/" hreflang="ar" lang="ar">عربي</a>
       <button class="htgl" id="theme-toggle" aria-label="Toggle theme">
@@ -881,7 +885,7 @@ body.ready .ye-pill{opacity:1;transform:none}
   </div>
 </header>
 <div class="mmenu" id="mobile-menu">
-  <a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a>
+  <a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="desk/">FXD Desk</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a>
   <a class="m-lang" href="ar/" lang="ar">عربي</a>
   <a class="m-cta" href="#connect">Enroll now</a>
 </div>
@@ -917,8 +921,8 @@ body.ready .ye-pill{opacity:1;transform:none}
     <section class="sec" id="services">
       <div class="wrap">
         <div class="lab reveal"><b>01</b> What you get</div>
-        <h2 class="big reveal">Three ways to learn <em>liquidity-based trading</em>.</h2>
-        <p class="sub-lead reveal">Start where you are. Whether you want a full system, hands-on mentorship, or a live room to trade alongside - each path teaches the same liquidity-based price action framework.</p>
+        <h2 class="big reveal">Four ways to learn <em>liquidity-based trading</em>.</h2>
+        <p class="sub-lead reveal">Start where you are. Whether you want a full system, hands-on mentorship, a daily plan, or a live room to trade alongside - each path teaches the same liquidity-based price action framework.</p>
         <div class="rows reveal">
           <div class="row">
             <div class="rn">01</div>
@@ -937,6 +941,12 @@ body.ready .ye-pill{opacity:1;transform:none}
             <div><div class="rt">Discord Community</div><span class="rtag">Free · daily analysis</span></div>
             <div class="rd">Daily market analysis, bias before London open, economic-calendar highlights, and direct support from experienced traders.</div>
             <a class="ra" href="https://discord.gg/EqGmzaK3Nd" target="_blank" rel="noopener" aria-label="Join the Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="row">
+            <div class="rn">04</div>
+            <div><div class="rt">FXD Desk</div><span class="rtag">Monthly · $99/month</span></div>
+            <div class="rd">A daily forecast video before the session, a daily recap video after the close, and a weekly live webinar - inside a private Discord.</div>
+            <a class="ra" href="#desk" aria-label="See FXD Desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -968,7 +978,7 @@ body.ready .ye-pill{opacity:1;transform:none}
         <div class="vids reveal">
           <div class="vid" data-id="j9hOEQ4Ds1g">
             <div class="vframe" role="button" tabindex="0" aria-label="Play: US500 Scalp - 1:5 in One Hour">
-              <img class="vthumb" src="cover-smartmoney.jpg" alt="US500 scalp - 1:5 in one hour" loading="lazy" width="1280" height="720">
+              <img class="vthumb" src="cover-us500-scalp.jpg" alt="US500 scalp - 1:5 in one hour" loading="lazy" width="1280" height="720">
               <button class="vplay" aria-label="Play video" type="button"></button>
             </div>
             <div class="vmeta"><div class="vt">US500 Scalp - 1:5 in One Hour</div><div class="vd">S&amp;P 500 · Liquidity scalp breakdown</div></div>
@@ -1063,7 +1073,7 @@ body.ready .ye-pill{opacity:1;transform:none}
       <div class="wrap">
         <div class="lab reveal"><b>05</b> Enroll</div>
         <h2 class="big reveal">Own the full system, <em>for life</em>.</h2>
-        <p class="sub-lead reveal">One payment, yours for life. The complete liquidity-based system - every module, all future updates, direct 1-on-1 mentorship, and the private community. No tiers, no subscriptions, no upsells.</p>
+        <p class="sub-lead reveal">One payment, yours for life. The complete liquidity-based system - every module, all future updates, direct 1-on-1 mentorship, and the private community. No tiers, no hidden upsells.</p>
       
         <div class="plans plans-single reveal">
           <div class="plan featured">
@@ -1101,6 +1111,33 @@ body.ready .ye-pill{opacity:1;transform:none}
 
   
 
+
+    <section class="sec" id="desk">
+      <div class="wrap">
+        <div class="fc fx-desk reveal">
+          <div>
+            <span class="fc-tag desk-tag"><span class="desk-dot"></span>New · Monthly membership</span>
+            <h2>FXD <em>Desk</em>. Trade every day with a plan.</h2>
+            <p class="fc-p">The liquidity-based framework from the course, applied to the market every day - inside a private Discord category unlocked by the FXD Desk role.</p>
+            <ul class="fc-list">
+              <li><span>D</span>Daily forecast video</li>
+              <li><span>D</span>Daily recap video</li>
+              <li><span>W</span>Weekly live webinar</li>
+              <li><span>#</span>Private members chat</li>
+            </ul>
+            <div class="desk-price"><b>$99</b> / month · cancel anytime</div>
+            <div class="fc-cta">
+              <a class="btn btn-primary" href="https://whop.com/fxdarwish/fxd-desk-monthly-membership/" target="_blank" rel="noopener">Join the Desk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <small><a href="desk/" style="color:var(--blue-3)">See everything inside →</a></small>
+            </div>
+          </div>
+          <div class="fc-doc">
+            <span class="badge">$99/mo</span>
+            <div class="pg desk-vid"><video src="desk/fxd-desk-teaser.mp4" poster="desk/fxd-desk-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="FXD Desk teaser video"></video></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <div class="marq" aria-hidden="true">
       <div class="marq-track">
         <span>Precision</span><span class="fill">Liquidity</span><span>Order Flow</span><span class="fill">Structure</span>
@@ -1212,7 +1249,7 @@ body.ready .ye-pill{opacity:1;transform:none}
               <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
             </svg>
           </a>
-          <div class="fnav"><a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a><a href="#connect">Contact</a></div>
+          <div class="fnav"><a href="#services">Services</a><a href="#about">About</a><a href="#course">Course</a><a href="desk/">FXD Desk</a><a href="#reviews">Reviews</a><a href="calendar.html">Calendar</a><a href="nasdaq-terminal/">Terminal</a><a href="#faq">FAQ</a><a href="#connect">Contact</a></div>
         </div>
         <p class="frisk">Trading involves substantial risk. Past performance is not indicative of future results. Educational content only - not financial advice. See <a href="terms.html" style="color:var(--muted);text-decoration:underline">terms</a> for the full disclaimer.</p>
         <div class="flegal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@fxdarwish.com">info@fxdarwish.com</a></div>
@@ -1461,7 +1498,8 @@ body.ready .ye-pill{opacity:1;transform:none}
     var QA=[
       {q:"What's included?",a:"All 12 modules - foundation, retail strategies, liquidity fundamentals, sweeps, traps and bait moves, false moves, the liquidity cycle, time and sessions, bias and narrative, five execution models, risk and psychology, and the full system checklist. You also get lifetime access, every future update, a 1-on-1 onboarding call, priority chart feedback, live session recordings, a journal template, and the private Discord.",w:"Hi! Can you tell me more about what's included in the FXD course?"},
       {q:"Which markets?",a:"The course focuses on the Nasdaq (US100), gold (XAU/USD), EUR/USD and GBP/USD - one framework, so the same logic applies to any market with enough liquidity.",w:"Hi! Which markets does the course cover?"},
-      {q:"How much is it?",a:"One-time payment by Whish Money or OMT, lifetime access - no subscriptions, and all sales are final. The FXD course is $999 and includes everything: all modules, direct mentorship, and the private community.",w:"Hi! I'd like to enroll - can you share payment details?"},
+      {q:"What is FXD Desk?",a:"FXD Desk is our monthly membership: a daily forecast video before the session, a daily recap video after the close, and a weekly live webinar with Ali - inside a private Discord. It is $99/month on Whop, cancel anytime, and access is unlocked automatically. Details at fxdarwish.com/desk.",w:"Hi! I have a question about FXD Desk."},
+      {q:"How much is it?",a:"One-time payment by Whish Money or OMT, lifetime access with no recurring fees, and all sales are final. The FXD course is $999 and includes everything: all modules, direct mentorship, and the private community.",w:"Hi! I'd like to enroll - can you share payment details?"},
       {q:"Do I need experience?",a:"Not at all. The course starts from the foundations of price and liquidity and builds step by step, and coaching is tailored to wherever you're at right now.",w:"Hi! I'm a beginner - is this right for me?"},
       {q:"How do I start?",a:"Two ways: enroll in the course above, or message on WhatsApp for 1-on-1 coaching. Want to see the vibe first? Grab the free Pre-Session Liquidity Checklist or join the free Discord before you commit.",w:"Hi! I'd like to get started - what are my next steps?"}
     ];

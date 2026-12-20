@@ -733,6 +733,10 @@ body.ready .ye-pill{opacity:1;transform:none}
 .fc-cta .btn-wa{background:#22c15e;border-color:#22c15e;box-shadow:0 14px 40px -14px rgba(34,193,94,.6)}
 .fc-cta .btn-wa:hover{box-shadow:0 22px 50px -14px rgba(34,193,94,.6)}
 .fc-cta small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);letter-spacing:.03em}
+.desk-tag{color:var(--blue-3);background:rgba(45,107,228,.12);border-color:rgba(91,141,239,.35)}
+.desk-dot{width:7px;height:7px;border-radius:50%;background:var(--blue-3);box-shadow:0 0 10px var(--blue-3)}
+.desk-price{margin-top:22px;font-size:15px;color:var(--muted)}.desk-price b{font-family:'Montserrat',sans-serif;font-size:30px;color:var(--ink);margin-left:4px}
+.fc-doc .pg.desk-vid{width:min(100%,300px);border-radius:26px}.desk-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#050a1a}
 .fc-doc{position:relative;perspective:1200px;display:flex;justify-content:center}
 .fc-doc .pg{position:relative;width:min(100%,360px);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
   transform:rotateY(-14deg) rotateX(6deg) rotateZ(2deg);transform-style:preserve-3d;transition:transform .7s var(--ease);
@@ -913,7 +917,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
         <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
       </svg>
     </a>
-    <nav class="main"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></nav>
+    <nav class="main"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="../desk/">FXD Desk</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></nav>
     <div class="hact">
       <a class="lang" href="../" hreflang="en" lang="en">EN</a>
       <button class="htgl" id="theme-toggle" aria-label="تبديل الوضع">
@@ -926,7 +930,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
   </div>
 </header>
 <div class="mmenu" id="mobile-menu">
-  <a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a>
+  <a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="../desk/">FXD Desk</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a>
   <a class="m-lang" href="../" lang="en">English</a>
   <a class="m-cta" href="#connect">سجّل الآن</a>
 </div>
@@ -962,7 +966,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     <section class="sec" id="services">
       <div class="wrap">
         <div class="lab reveal"><b>01</b> ماذا تحصل</div>
-        <h2 class="big reveal">ثلاث طرق لتتعلّم <em>التداول بالسيولة</em>.</h2>
+        <h2 class="big reveal">أربع طرق لتتعلّم <em>التداول بالسيولة</em>.</h2>
         <p class="sub-lead reveal">ابدأ من حيث أنت. سواء أردت نظاماً كاملاً، أو توجيهاً عملياً، أو غرفة مباشرة تتداول فيها معنا - كل مسار يُعلّم الإطار نفسه لحركة السعر المبنية على السيولة.</p>
         <div class="rows reveal">
           <div class="row">
@@ -982,6 +986,12 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
             <div><div class="rt">مجتمع ديسكورد</div><span class="rtag">مجاني · تحليل يومي</span></div>
             <div class="rd">تحليل يومي للسوق، الاتجاه قبل افتتاح لندن، أهم أحداث الأجندة الاقتصادية، ودعم مباشر من متداولين أصحاب خبرة.</div>
             <a class="ra" href="https://discord.gg/EqGmzaK3Nd" target="_blank" rel="noopener" aria-label="انضم إلى ديسكورد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          </div>
+          <div class="row">
+            <div class="rn">04</div>
+            <div><div class="rt">FXD Desk</div><span class="rtag">اشتراك شهري · 99$ / شهر</span></div>
+            <div class="rd">فيديو توقّعات يومي قبل الجلسة، فيديو مراجعة يومي بعد الإغلاق، وويبينار مباشر أسبوعي - داخل ديسكورد خاص.</div>
+            <a class="ra" href="#desk" aria-label="شاهد FXD Desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1013,7 +1023,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
         <div class="vids reveal">
           <div class="vid" data-id="j9hOEQ4Ds1g">
             <div class="vframe" role="button" tabindex="0" aria-label="تشغيل: سكالب US500">
-              <img class="vthumb" src="../cover-smartmoney.jpg" alt="US500 scalp - 1:5 in one hour" loading="lazy" width="1280" height="720">
+              <img class="vthumb" src="../cover-us500-scalp.jpg" alt="US500 scalp - 1:5 in one hour" loading="lazy" width="1280" height="720">
               <button class="vplay" aria-label="تشغيل الفيديو" type="button"></button>
             </div>
             <div class="vmeta"><div class="vt">سكالب US500 - عائد 1:5 في ساعة</div><div class="vd">S&amp;P 500 · تحليل سكالب بالسيولة</div></div>
@@ -1108,7 +1118,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
       <div class="wrap">
         <div class="lab reveal"><b>05</b> التسجيل</div>
         <h2 class="big reveal">امتلك النظام كاملاً، <em>مدى الحياة</em>.</h2>
-        <p class="sub-lead reveal">دفعة واحدة، لك مدى الحياة. النظام الكامل المبني على السيولة - كل الوحدات، كل التحديثات القادمة، توجيه فردي مباشر، والمجتمع الخاص. لا باقات، لا اشتراكات، ولا مبيعات إضافية.</p>
+        <p class="sub-lead reveal">دفعة واحدة، لك مدى الحياة. النظام الكامل المبني على السيولة - كل الوحدات، كل التحديثات القادمة، توجيه فردي مباشر، والمجتمع الخاص. لا باقات، ولا رسوم مخفية.</p>
       
         <div class="plans plans-single reveal">
           <div class="plan featured">
@@ -1146,6 +1156,33 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
 
   
 
+
+    <section class="sec" id="desk">
+      <div class="wrap">
+        <div class="fc fx-desk reveal">
+          <div>
+            <span class="fc-tag desk-tag"><span class="desk-dot"></span>جديد · اشتراك شهري</span>
+            <h2>FXD <em>Desk</em>. تداول كل يوم بخطة.</h2>
+            <p class="fc-p">نفس إطار التداول بالسيولة من الكورس، مطبّق على السوق كل يوم - داخل قسم خاص على ديسكورد يُفتح لك بدور FXD Desk.</p>
+            <ul class="fc-list">
+              <li><span>D</span>فيديو توقّعات يومي</li>
+              <li><span>D</span>فيديو مراجعة يومي</li>
+              <li><span>W</span>ويبينار مباشر أسبوعي</li>
+              <li><span>#</span>دردشة خاصة للأعضاء</li>
+            </ul>
+            <div class="desk-price"><b>99$</b> / شهرياً · إلغاء في أي وقت</div>
+            <div class="fc-cta">
+              <a class="btn btn-primary" href="https://whop.com/fxdarwish/fxd-desk-monthly-membership/" target="_blank" rel="noopener">انضم إلى الـ Desk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+              <small><a href="../desk/" style="color:var(--blue-3)">شاهد كل التفاصيل ←</a></small>
+            </div>
+          </div>
+          <div class="fc-doc">
+            <span class="badge">99$/شهر</span>
+            <div class="pg desk-vid"><video src="../desk/fxd-desk-teaser.mp4" poster="../desk/fxd-desk-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="فيديو FXD Desk"></video></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <div class="marq" aria-hidden="true">
       <div class="marq-track">
         <span>دقّة</span><span class="fill">سيولة</span><span>تدفّق الأوامر</span><span class="fill">هيكل</span>
@@ -1257,7 +1294,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
               <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
             </svg>
           </a>
-          <div class="fnav"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></div>
+          <div class="fnav"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="../desk/">FXD Desk</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></div>
         </div>
         <p class="frisk">ينطوي التداول على مخاطر كبيرة. الأداء السابق لا يدل على النتائج المستقبلية. محتوى تعليمي فقط - وليس نصيحة مالية. راجع <a href="../terms.html" style="color:var(--muted);text-decoration:underline">الشروط</a> لإخلاء المسؤولية الكامل.</p>
         <div class="flegal"><a href="../terms.html">الشروط</a><a href="../privacy.html">الخصوصية</a><a href="mailto:info@fxdarwish.com">info@fxdarwish.com</a></div>
@@ -1506,7 +1543,8 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     var QA=[
       {q:"ماذا يتضمن الكورس؟",a:"12 وحدة كاملة - الأساس، استراتيجيات التجزئة، أساسيات السيولة، السحب، الفخاخ وحركات الطُّعم، الحركات الكاذبة، دورة السيولة، الوقت والجلسات، الاتجاه والسيناريو، خمسة نماذج تنفيذ، المخاطرة وعلم النفس، وقائمة النظام الكاملة. وتحصل أيضاً على وصول مدى الحياة، كل التحديثات القادمة، مكالمة تعريفية فردية، ملاحظات بأولوية على تحليلك، تسجيلات الجلسات المباشرة، نموذج دفتر تداول، وديسكورد الخاص.",w:"مرحباً! ممكن تفاصيل أكثر عن محتوى كورس FXD؟"},
       {q:"أي أسواق؟",a:"يركّز الكورس على الناسداك (US100)، الذهب (XAU/USD)، EUR/USD وGBP/USD - إطار واحد، فالمنطق نفسه ينطبق على أي سوق فيه سيولة كافية.",w:"مرحباً! ما هي الأسواق التي يغطيها الكورس؟"},
-      {q:"كم السعر؟",a:"دفعة واحدة عبر Whish Money أو OMT، ووصول مدى الحياة - بلا اشتراكات، وجميع المبيعات نهائية. سعر كورس FXD هو 999$ ويشمل كل شيء: جميع الوحدات، التوجيه المباشر، والمجتمع الخاص.",w:"مرحباً! أريد التسجيل - ممكن تفاصيل الدفع؟"},
+      {q:"ما هو FXD Desk؟",a:"FXD Desk هو اشتراكنا الشهري: فيديو توقّعات يومي قبل الجلسة، فيديو مراجعة يومي بعد الإغلاق، وويبينار مباشر أسبوعي مع علي - داخل ديسكورد خاص. السعر 99$ شهرياً عبر Whop، يمكنك الإلغاء في أي وقت، ويُفتح الوصول تلقائياً. التفاصيل على fxdarwish.com/desk.",w:"مرحباً! عندي سؤال عن FXD Desk."},
+      {q:"كم السعر؟",a:"دفعة واحدة عبر Whish Money أو OMT، ووصول مدى الحياة بدون رسوم متكرّرة، وجميع المبيعات نهائية. سعر كورس FXD هو 999$ ويشمل كل شيء: جميع الوحدات، التوجيه المباشر، والمجتمع الخاص.",w:"مرحباً! أريد التسجيل - ممكن تفاصيل الدفع؟"},
       {q:"هل أحتاج خبرة؟",a:"أبداً. يبدأ الكورس من أساسيات السعر والسيولة ويتدرّج خطوة بخطوة، والتوجيه يتكيّف مع مستواك الحالي.",w:"مرحباً! أنا مبتدئ - هل الكورس مناسب لي؟"},
       {q:"كيف أبدأ؟",a:"طريقتان: سجّل في الكورس أعلاه، أو راسلنا على واتساب للتوجيه الفردي. تريد أن ترى الأجواء أولاً؟ احصل على قائمة فحص السيولة المجانية أو انضم إلى ديسكورد المجاني قبل أن تقرر.",w:"مرحباً! أريد أن أبدأ - ما هي الخطوات التالية؟"}
     ];

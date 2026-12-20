@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FXD Desk — Daily Forecast &amp; Recap Videos · FXDARWISH</title>
+<meta name="description" content="FXD Desk by FXDARWISH: a daily forecast video before the session, a daily recap video after the close, and a weekly live webinar with Ali Darwish — inside a private Discord. $99/month, cancel anytime.">
+<meta property="og:site_name" content="FXDARWISH">
+<meta property="og:title" content="FXD Desk — Trade every day with a plan">
+<meta property="og:description" content="Daily forecast and recap videos + a weekly live webinar, inside a private Discord. $99/month.">
+<meta property="og:image" content="https://fxdarwish.com/desk/fxd-desk-poster.jpg">
+<link rel="icon" type="image/png" href="../Artboard 20.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2d6be4;--blue-3:#5b8def;--ink:#f4f6fc;--muted:#9aa3bf;--faint:#646c8a;--gold:#e5c07b;--line:rgba(91,141,239,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;color:var(--ink);background:#070d20;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 50% at 80% 0%,rgba(45,107,228,.28),transparent 60%),radial-gradient(70% 45% at 0% 100%,rgba(45,107,228,.16),transparent 60%),#070d20}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(91,141,239,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(91,141,239,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header img{height:34px}
+header nav{display:flex;gap:22px;font-size:14px;color:var(--muted);font-weight:600}
+header nav a:hover{color:#fff}
+.k{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.35em;color:var(--blue-3);text-transform:uppercase}
+h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(46px,7vw,84px);line-height:1;letter-spacing:-.02em;margin:14px 0 18px}
+h1 em,h2 em{font-style:normal;color:var(--blue-3)}
+h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.01em;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:560px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:40px 0 70px}
+.price{display:flex;align-items:baseline;gap:10px;margin:26px 0 22px}
+.price b{font-family:'Montserrat',sans-serif;font-size:44px}
+.price span{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;padding:17px 30px;border-radius:999px;box-shadow:0 0 40px rgba(45,107,228,.45);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(45,107,228,.7)}
+.btn svg{width:20px;height:20px}
+.ghost{display:inline-flex;margin-left:14px;font-weight:700;color:var(--muted);padding:17px 6px}
+.small{font-size:13px;color:var(--faint);margin-top:14px}
+.phone{justify-self:center;width:min(100%,340px);border-radius:34px;padding:10px;background:linear-gradient(160deg,#1a2550,#0b1230);border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset}
+.phone video{width:100%;display:block;border-radius:26px;aspect-ratio:9/16;background:#050a1a;object-fit:cover}
+section{padding:70px 0;border-top:1px solid rgba(255,255,255,.05)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(180deg,rgba(26,33,62,.7),rgba(14,19,40,.7))}
+.card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--blue-3);font-weight:700}
+.card h3{font-size:22px;margin:10px 0 8px}
+.card p{color:var(--muted);font-size:15px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(45,107,228,.16);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:22px;height:22px;stroke:#9fc0ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.step{padding:22px;border-left:2px solid var(--blue)}
+.step b{font-family:'JetBrains Mono',monospace;color:var(--blue-3);font-size:13px}
+.step h4{font-size:19px;margin:6px 0}
+.step p{color:var(--muted);font-size:15px}
+.chans{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dc{border:1px solid var(--line);border-radius:22px;background:#121733;padding:18px 10px}
+.dc .cat{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;color:#8fa2cf;padding:8px 14px}
+.dc .ch{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#c9d4ee;font-weight:600}
+.dc .ch:hover{background:rgba(45,107,228,.16);color:#fff}
+.dc .ch i{font-style:normal;color:#7f8fb6;font-family:'JetBrains Mono',monospace;width:18px;text-align:center}
+.dc .ch small{margin-left:auto;color:#7f8fb6;font-weight:500}
+.faq details{border-bottom:1px solid rgba(255,255,255,.08);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:var(--blue-3);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;font-size:15px}
+.final{text-align:center}
+.final .btn{margin-top:22px}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+footer a{color:var(--muted)}
+@media(max-width:860px){.hero,.chans{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}header nav{display:none}.hero{padding-top:10px}.ghost{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="fxdarwish-lockup.png" alt="FXDARWISH"></a>
+    <nav><a href="../#course">Course</a><a href="#inside">What's inside</a><a href="#faq">FAQ</a><a href="../ar/#desk">عربي</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="k">Monthly membership · Now open</div>
+      <h1>FXD <em>Desk</em></h1>
+      <p class="lead">Stop guessing the market. Trade every day with a plan — a daily forecast before the session, a daily recap after the close, and a weekly live webinar with Ali Darwish. All inside a private Discord.</p>
+      <div class="price"><b>$99</b><span>/ month · cancel anytime</span></div>
+      <a class="btn" href="https://whop.com/fxdarwish/fxd-desk-monthly-membership/" target="_blank" rel="noopener">Join the Desk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="ghost" href="#inside">See what's inside ↓</a>
+      <p class="small">Secure checkout on Whop · Access is unlocked on Discord automatically</p>
+    </div>
+    <div class="phone"><video src="fxd-desk-teaser.mp4" poster="fxd-desk-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+  </div>
+</div>
+
+<section id="inside"><div class="wrap">
+  <div class="k">What's inside</div>
+  <h2>Your daily <em>liquidity plan</em>, on video.</h2>
+  <p class="lead">The same liquidity-based price action framework from the FXD course, applied to the market every single day.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><div class="tag">DAILY · BEFORE THE SESSION</div><h3>Forecast video</h3><p>Liquidity levels, key zones, the bias for the day and the scenarios to watch — mainly on NASDAQ.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 14l3-3 3 3 5-6"/></svg></div><div class="tag">DAILY · AFTER THE CLOSE</div><h3>Recap video</h3><p>What played out against the forecast, walked through on the chart — and the lesson to carry into tomorrow.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><div class="tag">WEEKLY · LIVE</div><h3>Live webinar</h3><p>A live market walkthrough and Q&amp;A with Ali Darwish every week. Bring your charts and your questions.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap chans">
+  <div>
+    <div class="k">Private Discord</div>
+    <h2>One locked category. <em>Everything in one place.</em></h2>
+    <p class="lead">Members get the FXD Desk role and unlock a private category on the FXDARWISH server — announcements, the forecast and recap feeds, the members chat and the webinar room.</p>
+  </div>
+  <div class="dc">
+    <div class="cat">▾ FXD DESK 🔒</div>
+    <a class="ch"><i>#</i>desk-announcements<small>updates</small></a>
+    <a class="ch"><i>#</i>market-forecast<small>daily video</small></a>
+    <a class="ch"><i>#</i>daily-recap<small>daily video</small></a>
+    <a class="ch"><i>#</i>desk-chat<small>members</small></a>
+    <a class="ch"><i>◉</i>Weekly Webinar<small>live</small></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="k">How it works</div>
+  <h2>Join in <em>one tap</em>.</h2>
+  <div class="steps">
+    <div class="step"><b>01</b><h4>Pay on Whop</h4><p>Card, Apple Pay and more. $99 per month, cancel anytime from your Whop account.</p></div>
+    <div class="step"><b>02</b><h4>Connect Discord</h4><p>Link your Discord account on Whop. You're added to the server and given the FXD Desk role automatically.</p></div>
+    <div class="step"><b>03</b><h4>Trade with a plan</h4><p>Watch the forecast before the session, review the recap after the close, and join the live webinar every week.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <div class="k">FAQ</div>
+  <h2>Questions</h2>
+  <details><summary>Is this a signal service?</summary><p>No. FXD Desk is education: we show where liquidity sits, how we read the day and what played out — you make your own decisions with your own risk.</p></details>
+  <details><summary>Which markets do you cover?</summary><p>Mainly NASDAQ, read through the liquidity-based price action framework taught in the FXD course.</p></details>
+  <details><summary>How do I cancel?</summary><p>Anytime, from your Whop account. You keep access until the end of the month you paid for, then the FXD Desk role is removed automatically.</p></details>
+  <details><summary>Do I need the course first?</summary><p>No. The Desk works on its own — and if you're a course student, it's the daily practice that keeps the framework sharp.</p></details>
+  <details><summary>Can I pay locally with Whish or OMT?</summary><p>Yes — message us on <a href="https://wa.me/96181824829?text=Hi%2C%20I%27d%20like%20to%20join%20FXD%20Desk" style="color:#9fc0ff">WhatsApp</a> and we'll activate your role manually.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <div class="k">FXD Desk</div>
+  <h2>Stop guessing the market.<br><em>Trade every day with a plan.</em></h2>
+  <a class="btn" href="https://whop.com/fxdarwish/fxd-desk-monthly-membership/" target="_blank" rel="noopener">Join the Desk — $99/month<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Educational content only. Not financial advice and not a signal service. Trading involves risk.</p>
+  <p style="margin-top:8px">© FXDARWISH · <a href="../">fxdarwish.com</a> · <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a></p>
+</div></footer>
+</body>
+</html>
