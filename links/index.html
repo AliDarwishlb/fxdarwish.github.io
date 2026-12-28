@@ -293,8 +293,53 @@
     var mat=new THREE.MeshPhysicalMaterial({color:0x2b4680,metalness:1.0,roughness:0.19,clearcoat:1.0,clearcoatRoughness:0.22,envMap:envTex,envMapIntensity:1.3,side:THREE.FrontSide});
     var peakMat=new THREE.MeshStandardMaterial({color:0x1a5cff,metalness:0,roughness:0.55,envMap:envTex,envMapIntensity:0.18}); peakMat.toneMapped=false;
     mark=new THREE.Group();
-    function piece(p,m){ var g=new THREE.ExtrudeGeometry(shape(p),ext); g.translate(0,0,-13); g.computeVertexNormals(); mark.add(new THREE.Mesh(g,m)); }
-    LINE.forEach(function(p){ piece(p,mat); }); piece(PEAK,peakMat);
+        
+    /* ---- the mark draws itself in 3D: line up, blue peak, then the drop ---- */
+    var UP=[[-102.5,50.16],[-62.7,-29.43],[-41.58,12.81],[-25.74,-18.87],[0.66,33.93],[35.18,-35.11]],
+        LO=[[-86.26,50.16],[-62.7,3.03],[-41.58,45.27],[-25.74,13.59],[0.66,66.39],[51.41,-35.11]],
+        CUM=[0],LINE_L,PEAK_L=44,LEG_L=69,TOTAL;
+    for(var k=1;k<UP.length;k++){ var dx=(UP[k][0]+LO[k][0]-UP[k-1][0]-LO[k-1][0])/2, dy=(UP[k][1]+LO[k][1]-UP[k-1][1]-LO[k-1][1])/2; CUM.push(CUM[k-1]+Math.sqrt(dx*dx+dy*dy)); }
+    LINE_L=CUM[CUM.length-1]; TOTAL=LINE_L+PEAK_L+LEG_L;
+    function lerp(p,q,f){ return [p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]; }
+    function pairAt(d){ for(var i=1;i<CUM.length-1&&CUM[i]<d;i++){} var f=(d-CUM[i-1])/(CUM[i]-CUM[i-1]); return [lerp(UP[i-1],UP[i],f),lerp(LO[i-1],LO[i],f)]; }
+    function flat(a){ var o=[]; a.forEach(function(p){ o.push(p[0],p[1]); }); return o; }
+    function linePoly(a,b){ if(b-a<5) return null; var u=[],l=[],s=pairAt(a),e=pairAt(b); u.push(s[0]); l.push(s[1]);
+      for(var i=1;i<CUM.length-1;i++) if(CUM[i]>a+1.5&&CUM[i]<b-1.5){ u.push(UP[i]); l.push(LO[i]); }
+      u.push(e[0]); l.push(e[1]); return flat(u.concat(l.reverse())); }
+    function peakPoly(p,q){ if(q-p<0.12||p>0.8) return null; var y0=-39.34-32.33*p,y1=-39.34-32.33*Math.min(q,0.86),h0=16.17*(1-p),h1=16.17*(1-Math.min(q,0.86));
+      return q>0.86?[53.46,-71.67,53.46-h0,y0,53.46+h0,y0]:[53.46-h0,y0,53.46+h0,y0,53.46+h1,y1,53.46-h1,y1]; }
+    function legPoly(p,q){ if(q-p<0.07) return null; var a=lerp([55.51,-35.11],[86.26,26.4],p),b=lerp([55.51,-35.11],[86.26,26.4],q); return [a[0],a[1],a[0]+16.23,a[1],b[0]+16.23,b[1],b[0],b[1]]; }
+    function geo(p,full){ var o={}; for(var x in ext) o[x]=ext[x]; if(!full) o.bevelSegments=2; var g=new THREE.ExtrudeGeometry(shape(p),o); g.translate(0,0,-13); g.computeVertexNormals(); return g; }
+    var FULL=[geo(LINE[0],1),geo(PEAK,1),geo(LINE[1],1)], parts=[mat,peakMat,mat].map(function(m,i){ var o=new THREE.Mesh(FULL[i],m); mark.add(o); return o; });
+    function setPart(i,poly,full){ var o=parts[i]; if(o.geometry!==FULL[i]) o.geometry.dispose(); if(full){ o.geometry=FULL[i]; o.visible=true; } else if(poly){ o.geometry=geo(poly); o.visible=true; } else { o.geometry=FULL[i]; o.visible=false; } }
+    function cl(v){ return Math.max(0,Math.min(1,v)); }
+    var state='';
+    function range(a,b){
+      var key=a<=0&&b>=TOTAL?'full':(b<=a?'none':''); if(key&&key===state) return; state=key;
+      setPart(0,linePoly(Math.max(0,a),Math.min(LINE_L,b)),a<=0&&b>=LINE_L);
+      var p=cl((a-LINE_L)/PEAK_L),q=cl((b-LINE_L)/PEAK_L); setPart(1,peakPoly(p,q),p<=0&&q>=1);
+      p=cl((a-LINE_L-PEAK_L)/LEG_L); q=cl((b-LINE_L-PEAK_L)/LEG_L); setPart(2,legPoly(p,q),p<=0&&q>=1);
+    }
+    function tipAt(d){ if(d<LINE_L){ var s=pairAt(Math.max(0.01,d)); return lerp(s[0],s[1],0.5); } d-=LINE_L; if(d<PEAK_L) return [46+7.5*(d/PEAK_L),-37-32*(d/PEAK_L)]; return lerp([63.6,-35.11],[94.4,26.4],cl((d-PEAK_L)/LEG_L)); }
+    var gc=document.createElement('canvas'); gc.width=gc.height=128; var gx=gc.getContext('2d'),gg=gx.createRadialGradient(64,64,0,64,64,64);
+    gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(0.14,'rgba(150,190,255,.95)'); gg.addColorStop(0.4,'rgba(60,120,255,.32)'); gg.addColorStop(1,'rgba(40,100,255,0)'); gx.fillStyle=gg; gx.fillRect(0,0,128,128);
+    var tip=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthTest:false,depthWrite:false,toneMapped:false})); tip.scale.set(52,52,1); tip.visible=false; mark.add(tip);
+    peakMat.emissive=new THREE.Color(0x1a4dff); peakMat.emissiveIntensity=0;
+    var DRAW=3.6,HOLD=9,ERASE=1.5,GAP=0.35,LOOP=DRAW+HOLD+ERASE+GAP,t0=null;
+    function ease(x){ return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+    /* returns how far the mark is turned away while it draws (1 = start, 0 = settled) */
+    mark.userData.draw=function(t){
+      if(t0===null){ if(!document.body.classList.contains('ready')&&t<4){ range(0,0); return 1; } t0=t+0.15; }
+      var c=(t-t0)%LOOP; if(c<0){ range(0,0); return 1; }
+      var turn=0,lit=0,b;
+      if(c<DRAW){ b=TOTAL*ease(c/DRAW); range(0,b); var q=tipAt(b); tip.visible=b>2; tip.position.set(q[0],-q[1],0); tip.material.opacity=cl((DRAW-c)/0.3); turn=Math.pow(1-c/DRAW,2);
+        lit=b>LINE_L?1:0; }
+      else if(c<DRAW+HOLD){ range(0,TOTAL); tip.visible=false; lit=Math.max(0,1-(c-DRAW)/1.4); }
+      else if(c<DRAW+HOLD+ERASE){ var e=ease((c-DRAW-HOLD)/ERASE); range(TOTAL*e,e>=0.99?0:TOTAL); tip.visible=false; turn=e*e; }
+      else { range(0,0); turn=1; }
+      peakMat.emissiveIntensity=lit*0.32; return turn;
+    };
+    if(reduced) range(0,TOTAL);
     mark.scale.setScalar(BASE);
     scene.add(mark);
     clock=new THREE.Clock();
@@ -308,7 +353,7 @@
     if(!visible||!renderer||!mark) return;
     var t=clock.getElapsedTime();
     mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
-    if(!reduced){ mark.rotation.y=Math.sin(t*0.38)*0.55+mx*0.7; mark.position.y=Math.sin(t*0.9)*0.05; }
+    if(!reduced){ var turn=mark.userData.draw(t); mark.rotation.y=Math.sin(t*0.38)*0.32-turn*0.85+mx*0.7; mark.position.y=Math.sin(t*0.9)*0.05; }
     else { mark.rotation.y=mx*0.7; }
     mark.rotation.x=my*0.4+(reduced?0:Math.sin(t*0.6)*0.05);
     mark.scale.setScalar(BASE*(reduced?1:(1+Math.sin(t*1.1)*0.02)));
