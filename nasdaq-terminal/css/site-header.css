@@ -39,8 +39,8 @@ img,svg{max-width:100%}
 
 /* logo */
 .lk{height:28px;width:auto;display:block}
-.lk .lk-m1{fill:url(#lkg)}.lk .lk-m2{fill:#0c2a52}.lk .lk-fx{fill:#2d6be4}.lk .lk-word{fill:#10141f}
-[data-theme="dark"] .lk .lk-m1,[data-theme="dark"] .lk .lk-m2,[data-theme="dark"] .lk .lk-fx,[data-theme="dark"] .lk .lk-word{fill:#ffffff}
+.lk .lk-line,.lk .lk-word{fill:#0a1226}.lk .lk-tip{fill:#1f63e0}
+[data-theme="dark"] .lk .lk-line,[data-theme="dark"] .lk .lk-word{fill:#ffffff}[data-theme="dark"] .lk .lk-tip{fill:#4d8dff}
 
 /* header */
 .header{position:fixed;top:0;left:0;right:0;z-index:80;height:var(--head);display:flex;align-items:center;background:var(--hbg);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid transparent;transition:background .4s,border-color .4s,box-shadow .4s}

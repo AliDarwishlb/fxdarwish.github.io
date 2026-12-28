@@ -89,12 +89,11 @@ img,svg{max-width:100%}
 #loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
 #loader.done{opacity:0;visibility:hidden}
 .ld-inner{width:min(80vw,400px);text-align:center}
-.ld-mark{width:74px;height:auto;display:block;margin:0 auto 26px;overflow:visible;animation:ldbreath 3s ease-in-out 2.4s infinite}
-.ld-mark polygon{stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:560;stroke-dashoffset:560;fill-opacity:0;animation:lddraw 1.5s ease .2s forwards, ldfill 1s ease 1.4s forwards}
-.ld-mark .ldm1{fill:url(#lkg);stroke:#5b8def}
-.ld-mark .ldm2{fill:#6f9bff;stroke:#9fc0ff}
+.ld-mark{width:112px;height:auto;display:block;margin:0 auto 26px;overflow:visible;animation:ldbreath 3s ease-in-out 2.4s infinite}
+.ld-mark .ldm1{fill:none;stroke:var(--ink);stroke-width:11;stroke-linejoin:miter;stroke-miterlimit:8;stroke-dasharray:1.01;stroke-dashoffset:1.01;animation:lddraw 1.15s cubic-bezier(.65,0,.35,1) .2s forwards}
+.ld-mark .ldm2{fill:#4d8dff;opacity:0;transform:translateY(7px);animation:ldfill .45s cubic-bezier(.22,1,.36,1) 1.25s forwards}
 @keyframes lddraw{to{stroke-dashoffset:0}}
-@keyframes ldfill{from{fill-opacity:0}to{fill-opacity:1;stroke-opacity:0}}
+@keyframes ldfill{to{opacity:1;transform:none}}
 @keyframes ldbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes ldup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ld-logo{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:var(--ink);margin-bottom:9px;padding-left:.44em;opacity:0;animation:ldup .6s ease .5s forwards}
@@ -109,12 +108,9 @@ img,svg{max-width:100%}
 .sprog{position:fixed;top:0;left:0;height:2px;width:0;z-index:90;background:linear-gradient(90deg,var(--blue-3),var(--up));box-shadow:0 0 12px var(--blue-glow)}
 
 /* ── LOGO LOCKUP ────────────────────────────── */
-.lk{height:28px;width:auto;display:block}
-.lk .lk-m1{fill:url(#lkg)}
-.lk .lk-m2{fill:#0c2a52}
-.lk .lk-fx{fill:#2d6be4}
-.lk .lk-word{fill:#10141f}
-[data-theme="dark"] .lk .lk-m1,[data-theme="dark"] .lk .lk-m2,[data-theme="dark"] .lk .lk-fx,[data-theme="dark"] .lk .lk-word{fill:#ffffff}
+.lk{height:32px;width:auto;display:block}
+.lk .lk-line,.lk .lk-word{fill:#0a1226}.lk .lk-tip{fill:#1f63e0}
+[data-theme="dark"] .lk .lk-line,[data-theme="dark"] .lk .lk-word{fill:#ffffff}[data-theme="dark"] .lk .lk-tip{fill:#4d8dff}
 
 /* ── HEADER ─────────────────────────────────── */
 .header{position:fixed;top:0;left:0;right:0;z-index:80;height:var(--head);display:flex;align-items:center;
@@ -392,7 +388,7 @@ body.ready .h1 .ln:nth-child(2) span{transition-delay:.12s}
 .a-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--hair);background:radial-gradient(120% 160% at 0% 0%,rgba(45,107,228,.18),transparent 60%)}
 .a-ava{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#0d1a38,#070d1c);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--hair)}
 .a-ava svg{width:22px;height:auto}
-.a-ava .am1{fill:url(#lkg)}.a-ava .am2{fill:#6f9bff}
+.a-ava .am1{fill:#fff}.a-ava .am2{fill:#4d8dff}
 .a-htxt{flex:1;min-width:0}
 .a-htxt b{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em;display:block;color:var(--ink)}
 .a-htxt span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:3px}
@@ -479,6 +475,7 @@ body.ready .h1 .ln:nth-child(2) span{transition-delay:.12s}
 }
 @media(max-width:560px){
   :root{--head:60px}
+  .header .lk{height:23px}
   .wrap,.header .wrap{padding:0 20px}
   .hero{padding:var(--head) 20px 0}
   .h1{font-size:clamp(42px,13vw,64px)}
@@ -503,8 +500,8 @@ body.ready .h1 .ln:nth-child(2) span{transition-delay:.12s}
 @media(prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none}.h1 .ln span{transform:none}.marq-track{animation:none}
   *{scroll-behavior:auto}.hero .scrollcue::after{animation:none}
-  .ld-mark,.ld-mark polygon,.ld-logo,.ld-tag{animation:none}
-  .ld-mark polygon{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}
+  .ld-mark,.ld-mark .ldm1,.ld-mark .ldm2,.ld-logo,.ld-tag{animation:none}
+  .ld-mark .ldm1{stroke-dashoffset:0}.ld-mark .ldm2{opacity:1;transform:none}
   .ld-logo,.ld-tag{opacity:1}
   .launch-note .pulse{animation:none}
 }
@@ -648,8 +645,8 @@ body.ready .ye-pill{opacity:1;transform:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--shadow-lg)}
 .ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1}
 .ab-photo .ab-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.ab-photo .ab-mono svg{width:46%;height:auto;filter:drop-shadow(0 30px 60px rgba(45,107,228,.45));animation:ldbreath 5s ease-in-out infinite}
-.ab-photo .ab-mono .am1{fill:url(#lkg)}.ab-photo .ab-mono .am2{fill:#6f9bff}
+.ab-photo .ab-mono svg{width:58%;height:auto;filter:drop-shadow(0 30px 60px rgba(45,107,228,.45));animation:ldbreath 5s ease-in-out infinite}
+.ab-photo .ab-mono .am1{fill:#fff}.ab-photo .ab-mono .am2{fill:#4d8dff}
 .ab-photo::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(4,8,22,.85),transparent 50%);pointer-events:none}
 .ab-id{overflow:hidden;position:absolute;left:18px;right:18px;bottom:18px;z-index:3;padding:18px 20px;border-radius:var(--r-lg);
   background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);
@@ -684,7 +681,7 @@ body.ready .ye-pill{opacity:1;transform:none}
   .ab{grid-template-columns:1fr}
   .ab-photo{aspect-ratio:1/1;max-height:460px}
   .ab-photo .ab-mono{align-items:flex-start;padding-top:70px}
-  .ab-photo .ab-mono svg{width:34%}
+  .ab-photo .ab-mono svg{width:46%}
   .ab-stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
@@ -782,6 +779,11 @@ body.ready .ye-pill{opacity:1;transform:none}
 .lang:hover{border-color:var(--blue-3);color:var(--blue-3)}
 .mmenu .m-lang{font-size:18px;color:var(--muted);margin-top:8px}
 
+/* wider logo: keep the menu on one line, collapse to the burger a little earlier */
+nav.main{gap:24px}nav.main a,.hcta{white-space:nowrap}
+@media(max-width:1140px){nav.main,.hcta.desk{display:none}.mbtn{display:flex}}
+@media(max-width:370px){.header .lk{height:20px}.header .wrap{padding:0 14px;gap:8px}.hact{gap:8px}}
+
 /* ═══ HERO v2 ═══ */
 /* hide the small label while the year-end pill is showing */
 .hero .ye-pill:not(.ye-over) ~ .eyebrow{display:none}
@@ -852,10 +854,11 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
 
 <div id="loader">
   <div class="ld-inner">
-    <svg class="ld-mark" viewBox="110 435 188 211" aria-hidden="true">
-      <polygon class="ldm1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/>
-      <polygon class="ldm2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/>
-    </svg>
+    <svg class="ld-mark" viewBox="-6 -10 152 108" aria-hidden="true">
+        <clipPath id="ldc"><path d="M-20-20H28V84H-20ZM28 19.4H120V120H28ZM120 19.4H170V66H120Z"/></clipPath>
+        <path class="ldm1" pathLength="1" clip-path="url(#ldc)" d="M-10 100L22 36L38 68L50 44L70 84L110 4L150 84"/>
+        <path class="ldm2" d="M110.00 -8.30L97.75 16.20L122.25 16.20Z"/>
+      </svg>
     <div class="ld-logo">FXDARWISH</div>
     <div class="ld-tag">تعليم التداول المؤسسي</div>
     <div class="ld-row"><span id="ld-status">جارٍ التحميل</span><span class="ld-pct" id="ld-pct">0%</span></div>
@@ -903,19 +906,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
 <header class="header" id="header">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="الصفحة الرئيسية FXDARWISH">
-      <svg class="lk" viewBox="115 433 875 214" role="img" aria-label="FXDARWISH - Trading with Precision">
-        <polygon class="lk-m1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/>
-        <polygon class="lk-m2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/>
-        <path class="lk-fx" d="M393.54,472.81v14.88h-30.47s0,5.4,0,5.44c0,.14,0,10.5,0,10.64h22.8v14.45h-22.8v30.85h-18.21v-76.26h48.68Z"/>
-        <path class="lk-fx" d="M455.02,549.08l-15.23-23.36-13.42,23.36h-20.67l23.97-38.78-24.5-37.48h21.2l15.02,23.03,13.21-23.03h20.67l-23.75,38.46,24.71,37.8h-21.2Z"/>
-        <path class="lk-word" d="M536.53,477.59c5.89,3.19,10.45,7.66,13.69,13.42,3.23,5.76,4.85,12.4,4.85,19.94s-1.62,14.09-4.85,19.88c-3.23,5.8-7.81,10.28-13.74,13.47-5.93,3.19-12.8,4.78-20.61,4.78h-28.02v-76.26h28.02c7.88,0,14.77,1.59,20.67,4.78ZM530.78,527.24c3.84-3.84,5.75-9.27,5.75-16.29s-1.92-12.49-5.75-16.4c-3.84-3.91-9.2-5.87-16.08-5.87h-8.63v44.32h8.63c6.89,0,12.25-1.92,16.08-5.76Z"/>
-        <path class="lk-word" d="M612.79,537.01h-25.01l-4.01,12.07h-17.08l24.24-68.33h18.9l24.24,68.33h-17.27l-4.01-12.07ZM608.59,524.16l-8.3-25.02-8.21,25.02h16.51Z"/>
-        <path class="lk-word" d="M679.87,549.08l-13.93-25.8h-3.91v25.8h-16.32v-68.33h27.39c5.28,0,9.78.94,13.51,2.82,3.72,1.88,6.51,4.46,8.35,7.74,1.84,3.28,2.77,6.93,2.77,10.95,0,4.54-1.26,8.6-3.77,12.17-2.51,3.57-6.22,6.1-11.12,7.59l15.46,27.06h-18.42ZM662.02,511.5h10.12c2.99,0,5.23-.75,6.73-2.24,1.49-1.49,2.24-3.6,2.24-6.33s-.75-4.64-2.24-6.13c-1.5-1.49-3.74-2.24-6.73-2.24h-10.12v16.94Z"/>
-        <path class="lk-word" d="M805.65,480.74l-17.47,68.33h-19.76l-10.69-44.97-11.07,44.97h-19.76l-16.99-68.33h17.47l9.64,49.74,11.93-49.74h17.94l11.45,49.74,9.74-49.74h17.56Z"/>
-        <path class="lk-word" d="M833.6,480.74v68.33h-16.32v-68.33h16.32Z"/>
-        <path class="lk-word" d="M857.9,546.7c-3.79-1.58-6.82-3.93-9.09-7.03-2.27-3.1-3.46-6.84-3.59-11.21h16.96c.25,2.47,1.09,4.36,2.52,5.66,1.43,1.3,3.29,1.95,5.59,1.95s4.22-.55,5.59-1.66c1.37-1.11,2.05-2.65,2.05-4.61,0-1.65-.54-3.01-1.63-4.09-1.09-1.08-2.42-1.96-4.01-2.66-1.58-.7-3.84-1.49-6.76-2.38-4.23-1.33-7.67-2.66-10.34-3.99-2.67-1.33-4.97-3.29-6.9-5.89-1.93-2.6-2.89-5.99-2.89-10.17,0-6.21,2.2-11.07,6.62-14.59,4.41-3.52,10.16-5.27,17.24-5.27s13.01,1.76,17.43,5.27c4.41,3.52,6.77,8.41,7.08,14.68h-17.24c-.13-2.15-.9-3.85-2.33-5.08-1.43-1.24-3.26-1.85-5.5-1.85-1.93,0-3.48.52-4.66,1.57-1.18,1.05-1.77,2.55-1.77,4.51,0,2.15.99,3.83,2.98,5.04,1.99,1.2,5.09,2.5,9.32,3.9,4.22,1.46,7.66,2.85,10.3,4.18,2.64,1.33,4.92,3.26,6.85,5.8,1.92,2.54,2.89,5.8,2.89,9.79s-.95,7.26-2.84,10.36c-1.9,3.1-4.65,5.58-8.25,7.41-3.6,1.84-7.86,2.76-12.77,2.76s-9.07-.79-12.86-2.38Z"/>
-        <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
-      </svg>
+      <svg class="lk" viewBox="0 0 749 111.6" role="img" aria-label="FXDARWISH - Trading with Precision"><path class="lk-line" d="M49.24 94.53L62.04 68.92L83.38 111.60L124.41 29.55L111.28 29.55L83.38 85.36L62.04 42.68L49.24 68.29L32.17 34.14L0.00 98.48L13.12 98.48L32.17 60.39ZM152.57 79.27L165.70 79.27L140.84 29.55L136.73 29.55L127.71 29.55Z"/><path class="lk-tip" d="M126.06 0.00L112.99 26.14L139.13 26.14Z"/><path class="lk-word" d="M197.7 98.5V38.5H244.8V51.6H214.7V98.5ZM213.5 77.9V64.8H241.2V77.9ZM245.4 98.5 271.6 62 271.5 74.1 246.3 38.5H265.4L281.5 61.7L273.4 61.8L289.2 38.5H307.6L282.4 73.4V61.4L309 98.5H289.4L273 74H280.8L264.7 98.5ZM313.5 98.5V38.5H341.9Q351.8 38.5 359.4 42.2Q366.9 45.8 371.1 52.5Q375.4 59.2 375.4 68.5Q375.4 77.6 371.1 84.4Q366.9 91.1 359.4 94.8Q351.8 98.5 341.9 98.5ZM330.5 84.9H341.2Q346.3 84.9 350.1 83Q354 81.1 356.1 77.3Q358.2 73.6 358.2 68.5Q358.2 63.2 356.1 59.6Q354 55.9 350.1 53.9Q346.3 52 341.2 52H330.5ZM378.2 98.5 405.4 38.5H413.9L441.1 98.5H432.1L407.9 43.3H411.3L387 98.5ZM389.8 83.5 392.1 76.6H425.9L428.4 83.5ZM449.7 98.5V38.5H473.1Q484.8 38.5 491.5 44Q498.2 49.5 498.2 59.4Q498.2 65.9 495.2 70.6Q492.2 75.2 486.6 77.7Q481 80.2 473.1 80.2H454.5L458.3 76.3V98.5ZM489.9 98.5 474.6 76.7H483.8L499.2 98.5ZM458.3 77.1 454.5 72.9H472.9Q481.1 72.9 485.4 69.4Q489.6 65.8 489.6 59.4Q489.6 53 485.4 49.4Q481.1 45.9 472.9 45.9H454.5L458.3 41.6ZM525.6 98.5 505.5 38.5H514.3L532.8 93.8H528.3L547.4 38.5H555.3L574 93.8H569.7L588.4 38.5H596.5L576.5 98.5H567.5L550 47.1H552.3L534.7 98.5ZM608 98.5V38.5H616.5V98.5ZM651.7 99.2Q644.9 99.2 638.6 97.1Q632.4 95 628.8 91.6L631.9 84.9Q635.4 87.9 640.7 89.9Q646 91.9 651.7 91.9Q657 91.9 660.2 90.7Q663.5 89.5 665 87.4Q666.6 85.3 666.6 82.6Q666.6 79.5 664.5 77.6Q662.5 75.8 659.3 74.6Q656.1 73.4 652.2 72.6Q648.4 71.7 644.5 70.6Q640.6 69.4 637.4 67.6Q634.2 65.8 632.2 62.8Q630.2 59.7 630.2 54.9Q630.2 50.3 632.7 46.4Q635.1 42.5 640.2 40.1Q645.3 37.8 653.2 37.8Q658.4 37.8 663.6 39.2Q668.7 40.5 672.5 43.1L669.6 50Q665.8 47.4 661.5 46.2Q657.2 45.1 653.2 45.1Q648.1 45.1 644.9 46.4Q641.6 47.6 640.1 49.8Q638.6 51.9 638.6 54.6Q638.6 57.8 640.6 59.6Q642.6 61.5 645.9 62.6Q649.1 63.8 652.9 64.7Q656.8 65.6 660.7 66.7Q664.6 67.8 667.8 69.6Q671 71.4 673 74.4Q675 77.4 675 82.1Q675 86.6 672.5 90.5Q670 94.4 664.8 96.8Q659.6 99.2 651.7 99.2ZM730.2 98.5V38.5H738.8V98.5ZM687.2 98.5V38.5H695.7V98.5ZM694.9 71.7V64.3H731V71.7Z"/></svg>
     </a>
     <nav class="main"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="../desk/">FXD Desk</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></nav>
     <div class="hact">
@@ -1048,7 +1039,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
           <div class="ab-photo reveal">
             <!-- Add your portrait as ali.jpg next to index.html - the logo shows until then -->
             <img src="../ali.jpg" alt="علي درويش، مؤسس FXDARWISH" loading="lazy" onerror="this.remove()">
-            <div class="ab-mono" aria-hidden="true"><svg viewBox="110 435 188 211"><polygon class="am1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/><polygon class="am2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/></svg></div>
+            <div class="ab-mono" aria-hidden="true"><svg viewBox="0 0 155.3 104.6"><path class="am1" d="M46.15 88.60L58.15 64.60L78.15 104.60L116.60 27.70L104.30 27.70L78.15 80.00L58.15 40.00L46.15 64.00L30.15 32.00L0.00 92.30L12.30 92.30L30.15 56.60ZM143.00 74.30L155.30 74.30L132.00 27.70L128.15 27.70L119.70 27.70Z"/><path class="am2" d="M118.15 0.00L105.90 24.50L130.40 24.50Z"/></svg></div>
             <span class="ab-live">مباشر · افتتاح نيويورك</span>
             <div class="ab-id"><b>علي درويش</b><span>المؤسس · FXDARWISH</span></div>
           </div>
@@ -1280,25 +1271,13 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
       <div class="wrap">
         <div class="fbar">
           <a href="#top" class="brand" aria-label="الصفحة الرئيسية FXDARWISH">
-            <svg class="lk" style="height:24px" viewBox="115 433 875 214" role="img" aria-label="FXDARWISH">
-              <polygon class="lk-m1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/>
-              <polygon class="lk-m2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/>
-              <path class="lk-fx" d="M393.54,472.81v14.88h-30.47s0,5.4,0,5.44c0,.14,0,10.5,0,10.64h22.8v14.45h-22.8v30.85h-18.21v-76.26h48.68Z"/>
-              <path class="lk-fx" d="M455.02,549.08l-15.23-23.36-13.42,23.36h-20.67l23.97-38.78-24.5-37.48h21.2l15.02,23.03,13.21-23.03h20.67l-23.75,38.46,24.71,37.8h-21.2Z"/>
-              <path class="lk-word" d="M536.53,477.59c5.89,3.19,10.45,7.66,13.69,13.42,3.23,5.76,4.85,12.4,4.85,19.94s-1.62,14.09-4.85,19.88c-3.23,5.8-7.81,10.28-13.74,13.47-5.93,3.19-12.8,4.78-20.61,4.78h-28.02v-76.26h28.02c7.88,0,14.77,1.59,20.67,4.78ZM530.78,527.24c3.84-3.84,5.75-9.27,5.75-16.29s-1.92-12.49-5.75-16.4c-3.84-3.91-9.2-5.87-16.08-5.87h-8.63v44.32h8.63c6.89,0,12.25-1.92,16.08-5.76Z"/>
-              <path class="lk-word" d="M612.79,537.01h-25.01l-4.01,12.07h-17.08l24.24-68.33h18.9l24.24,68.33h-17.27l-4.01-12.07ZM608.59,524.16l-8.3-25.02-8.21,25.02h16.51Z"/>
-              <path class="lk-word" d="M679.87,549.08l-13.93-25.8h-3.91v25.8h-16.32v-68.33h27.39c5.28,0,9.78.94,13.51,2.82,3.72,1.88,6.51,4.46,8.35,7.74,1.84,3.28,2.77,6.93,2.77,10.95,0,4.54-1.26,8.6-3.77,12.17-2.51,3.57-6.22,6.1-11.12,7.59l15.46,27.06h-18.42ZM662.02,511.5h10.12c2.99,0,5.23-.75,6.73-2.24,1.49-1.49,2.24-3.6,2.24-6.33s-.75-4.64-2.24-6.13c-1.5-1.49-3.74-2.24-6.73-2.24h-10.12v16.94Z"/>
-              <path class="lk-word" d="M805.65,480.74l-17.47,68.33h-19.76l-10.69-44.97-11.07,44.97h-19.76l-16.99-68.33h17.47l9.64,49.74,11.93-49.74h17.94l11.45,49.74,9.74-49.74h17.56Z"/>
-              <path class="lk-word" d="M833.6,480.74v68.33h-16.32v-68.33h16.32Z"/>
-              <path class="lk-word" d="M857.9,546.7c-3.79-1.58-6.82-3.93-9.09-7.03-2.27-3.1-3.46-6.84-3.59-11.21h16.96c.25,2.47,1.09,4.36,2.52,5.66,1.43,1.3,3.29,1.95,5.59,1.95s4.22-.55,5.59-1.66c1.37-1.11,2.05-2.65,2.05-4.61,0-1.65-.54-3.01-1.63-4.09-1.09-1.08-2.42-1.96-4.01-2.66-1.58-.7-3.84-1.49-6.76-2.38-4.23-1.33-7.67-2.66-10.34-3.99-2.67-1.33-4.97-3.29-6.9-5.89-1.93-2.6-2.89-5.99-2.89-10.17,0-6.21,2.2-11.07,6.62-14.59,4.41-3.52,10.16-5.27,17.24-5.27s13.01,1.76,17.43,5.27c4.41,3.52,6.77,8.41,7.08,14.68h-17.24c-.13-2.15-.9-3.85-2.33-5.08-1.43-1.24-3.26-1.85-5.5-1.85-1.93,0-3.48.52-4.66,1.57-1.18,1.05-1.77,2.55-1.77,4.51,0,2.15.99,3.83,2.98,5.04,1.99,1.2,5.09,2.5,9.32,3.9,4.22,1.46,7.66,2.85,10.3,4.18,2.64,1.33,4.92,3.26,6.85,5.8,1.92,2.54,2.89,5.8,2.89,9.79s-.95,7.26-2.84,10.36c-1.9,3.1-4.65,5.58-8.25,7.41-3.6,1.84-7.86,2.76-12.77,2.76s-9.07-.79-12.86-2.38Z"/>
-              <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
-            </svg>
+            <svg class="lk" style="height:28px" viewBox="0 0 749 111.6" role="img" aria-label="FXDARWISH"><path class="lk-line" d="M49.24 94.53L62.04 68.92L83.38 111.60L124.41 29.55L111.28 29.55L83.38 85.36L62.04 42.68L49.24 68.29L32.17 34.14L0.00 98.48L13.12 98.48L32.17 60.39ZM152.57 79.27L165.70 79.27L140.84 29.55L136.73 29.55L127.71 29.55Z"/><path class="lk-tip" d="M126.06 0.00L112.99 26.14L139.13 26.14Z"/><path class="lk-word" d="M197.7 98.5V38.5H244.8V51.6H214.7V98.5ZM213.5 77.9V64.8H241.2V77.9ZM245.4 98.5 271.6 62 271.5 74.1 246.3 38.5H265.4L281.5 61.7L273.4 61.8L289.2 38.5H307.6L282.4 73.4V61.4L309 98.5H289.4L273 74H280.8L264.7 98.5ZM313.5 98.5V38.5H341.9Q351.8 38.5 359.4 42.2Q366.9 45.8 371.1 52.5Q375.4 59.2 375.4 68.5Q375.4 77.6 371.1 84.4Q366.9 91.1 359.4 94.8Q351.8 98.5 341.9 98.5ZM330.5 84.9H341.2Q346.3 84.9 350.1 83Q354 81.1 356.1 77.3Q358.2 73.6 358.2 68.5Q358.2 63.2 356.1 59.6Q354 55.9 350.1 53.9Q346.3 52 341.2 52H330.5ZM378.2 98.5 405.4 38.5H413.9L441.1 98.5H432.1L407.9 43.3H411.3L387 98.5ZM389.8 83.5 392.1 76.6H425.9L428.4 83.5ZM449.7 98.5V38.5H473.1Q484.8 38.5 491.5 44Q498.2 49.5 498.2 59.4Q498.2 65.9 495.2 70.6Q492.2 75.2 486.6 77.7Q481 80.2 473.1 80.2H454.5L458.3 76.3V98.5ZM489.9 98.5 474.6 76.7H483.8L499.2 98.5ZM458.3 77.1 454.5 72.9H472.9Q481.1 72.9 485.4 69.4Q489.6 65.8 489.6 59.4Q489.6 53 485.4 49.4Q481.1 45.9 472.9 45.9H454.5L458.3 41.6ZM525.6 98.5 505.5 38.5H514.3L532.8 93.8H528.3L547.4 38.5H555.3L574 93.8H569.7L588.4 38.5H596.5L576.5 98.5H567.5L550 47.1H552.3L534.7 98.5ZM608 98.5V38.5H616.5V98.5ZM651.7 99.2Q644.9 99.2 638.6 97.1Q632.4 95 628.8 91.6L631.9 84.9Q635.4 87.9 640.7 89.9Q646 91.9 651.7 91.9Q657 91.9 660.2 90.7Q663.5 89.5 665 87.4Q666.6 85.3 666.6 82.6Q666.6 79.5 664.5 77.6Q662.5 75.8 659.3 74.6Q656.1 73.4 652.2 72.6Q648.4 71.7 644.5 70.6Q640.6 69.4 637.4 67.6Q634.2 65.8 632.2 62.8Q630.2 59.7 630.2 54.9Q630.2 50.3 632.7 46.4Q635.1 42.5 640.2 40.1Q645.3 37.8 653.2 37.8Q658.4 37.8 663.6 39.2Q668.7 40.5 672.5 43.1L669.6 50Q665.8 47.4 661.5 46.2Q657.2 45.1 653.2 45.1Q648.1 45.1 644.9 46.4Q641.6 47.6 640.1 49.8Q638.6 51.9 638.6 54.6Q638.6 57.8 640.6 59.6Q642.6 61.5 645.9 62.6Q649.1 63.8 652.9 64.7Q656.8 65.6 660.7 66.7Q664.6 67.8 667.8 69.6Q671 71.4 673 74.4Q675 77.4 675 82.1Q675 86.6 672.5 90.5Q670 94.4 664.8 96.8Q659.6 99.2 651.7 99.2ZM730.2 98.5V38.5H738.8V98.5ZM687.2 98.5V38.5H695.7V98.5ZM694.9 71.7V64.3H731V71.7Z"/></svg>
           </a>
           <div class="fnav"><a href="#services">الخدمات</a><a href="#about">من نحن</a><a href="#course">الكورس</a><a href="../desk/">FXD Desk</a><a href="#reviews">التقييمات</a><a href="../calendar.html">الأجندة الاقتصادية</a><a href="../nasdaq-terminal/">المنصّة</a><a href="#faq">الأسئلة</a><a href="#connect">تواصل</a></div>
         </div>
         <p class="frisk">ينطوي التداول على مخاطر كبيرة. الأداء السابق لا يدل على النتائج المستقبلية. محتوى تعليمي فقط - وليس نصيحة مالية. راجع <a href="../terms.html" style="color:var(--muted);text-decoration:underline">الشروط</a> لإخلاء المسؤولية الكامل.</p>
         <div class="flegal"><a href="../terms.html">الشروط</a><a href="../privacy.html">الخصوصية</a><a href="mailto:info@fxdarwish.com">info@fxdarwish.com</a></div>
-        <p class="fcc">© 2026 FXDARWISH. جميع الحقوق محفوظة.</p>
+        <p class="fcc">© 2027 FXDARWISH. جميع الحقوق محفوظة.</p>
       </div>
     </footer>
 
@@ -1314,7 +1293,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
 <div class="assist" id="assist" role="dialog" aria-label="أسئلة سريعة FXDARWISH" aria-modal="false">
   <div class="a-head">
     <span class="a-ava" aria-hidden="true">
-      <svg viewBox="110 435 188 211"><polygon class="am1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/><polygon class="am2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/></svg>
+      <svg viewBox="0 0 155.3 104.6"><path class="am1" d="M46.15 88.60L58.15 64.60L78.15 104.60L116.60 27.70L104.30 27.70L78.15 80.00L58.15 40.00L46.15 64.00L30.15 32.00L0.00 92.30L12.30 92.30L30.15 56.60ZM143.00 74.30L155.30 74.30L132.00 27.70L128.15 27.70L119.70 27.70Z"/><path class="am2" d="M118.15 0.00L105.90 24.50L130.40 24.50Z"/></svg>
     </span>
     <div class="a-htxt"><b>FXDARWISH</b><span><span class="rd"></span>نردّ عادةً خلال دقائق</span></div>
     <button class="a-close" id="a-close" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -1400,25 +1379,26 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     var key=new THREE.DirectionalLight(0xe6eeff, 0.9); key.position.set(5,7,8); scene.add(key);
     var rim=new THREE.DirectionalLight(0x3a6bd0, 0.55); rim.position.set(-6,-2,-5); scene.add(rim);
 
-    var CX=204.875, CY=540;
+    var CX=0, CY=0;
     function shape(arr){
       var s=new THREE.Shape();
       s.moveTo(arr[0]-CX, CY-arr[1]);
       for(var i=2;i<arr.length;i+=2) s.lineTo(arr[i]-CX, CY-arr[i+1]);
       s.closePath(); return s;
     }
-    var P1=[242.84,489.4, 165.74,489.4, 165.74,564.42, 115.73,514.41, 115.73,439.39, 192.83,439.39];
-    var P2=[294.02,540.58, 294.02,640.61, 193.93,640.61, 143.92,590.6, 244.04,590.6, 244.04,490.59];
-    var ext={depth:44,bevelEnabled:true,bevelThickness:7,bevelSize:5,bevelSegments:6,curveSegments:6,steps:1};
+    /* one-line sweep mark: white line pieces + blue peak */
+    var LINE=[[-41.58,45.27,-25.74,13.59,0.66,66.39,51.41,-35.11,35.18,-35.11,0.66,33.93,-25.74,-18.87,-41.58,12.81,-62.7,-29.43,-102.5,50.16,-86.26,50.16,-62.7,3.03],[86.26,26.4,102.5,26.4,71.74,-35.11,66.66,-35.11,55.51,-35.11]];
+    var PEAK=[53.46,-71.67,37.29,-39.34,69.63,-39.34];
+    var ext={depth:26,bevelEnabled:true,bevelThickness:3,bevelSize:1.6,bevelOffset:-1.6,bevelSegments:6,curveSegments:6,steps:1};
     var mat=new THREE.MeshPhysicalMaterial({
-      color:0x16294c, metalness:1.0, roughness:0.19,
+      color:0x2b4680,metalness:1.0, roughness:0.19,
       clearcoat:1.0, clearcoatRoughness:0.22,
       envMap:envTex, envMapIntensity:1.3, side:THREE.FrontSide
     });
-    var g1=new THREE.ExtrudeGeometry(shape(P1),ext); g1.translate(0,0,-22); g1.computeVertexNormals();
-    var g2=new THREE.ExtrudeGeometry(shape(P2),ext); g2.translate(0,0,-22); g2.computeVertexNormals();
+    var peakMat=new THREE.MeshStandardMaterial({color:0x1a5cff,metalness:0,roughness:0.55,envMap:envTex,envMapIntensity:0.18}); peakMat.toneMapped=false;
     mark=new THREE.Group();
-    mark.add(new THREE.Mesh(g1,mat), new THREE.Mesh(g2,mat));
+    function piece(p,m){ var g=new THREE.ExtrudeGeometry(shape(p),ext); g.translate(0,0,-13); g.computeVertexNormals(); mark.add(new THREE.Mesh(g,m)); }
+    LINE.forEach(function(p){ piece(p,mat); }); piece(PEAK,peakMat);
     mark.scale.setScalar(BASE);
     scene.add(mark);
     clock=new THREE.Clock();
@@ -1427,7 +1407,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
   /* split hero on wide screens: logo sits beside the headline instead of behind it */
   function heroX(){ var w=VW(); if(w<1024) return 0; var visH=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)); var visW=visH*camera.aspect; return (document.documentElement.dir==='rtl'?-1:1)*visW*0.24*(1-esp); }
   function fitCamera(){
-    var portrait=VH()>VW();
+    var portrait=VH()>VW(); BASE=portrait?0.0094:0.0112;
     camera.position.set(0,0,portrait?5.7:4.4);
     camera.lookAt(0,0,0);
     camera.aspect=VW()/VH();
@@ -1466,7 +1446,7 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     esp+=(sp-esp)*0.06;
     mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
     mark.position.x+=((heroX())-mark.position.x)*0.08;
-    if(!reduced){ mark.rotation.y=t*0.18+mx*0.7; mark.position.y=Math.sin(t*0.9)*0.05 - esp*0.4; }
+    if(!reduced){ mark.rotation.y=Math.sin(t*0.38)*0.55+mx*0.7; mark.position.y=Math.sin(t*0.9)*0.05 - esp*0.4; }
     else { mark.rotation.y=mx*0.7; mark.position.y=-esp*0.4; }
     mark.rotation.x=my*0.4 + (reduced?0:Math.sin(t*0.6)*0.05);
     var breathe=reduced?1:(1+Math.sin(t*1.1)*0.02);

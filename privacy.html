@@ -23,8 +23,8 @@ a{color:var(--blue-3)}
 [data-theme="light"] .top{background:rgba(240,244,252,.7)}
 .top .w{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
 .lk{height:24px;width:auto;display:block}
-.lk .lk-m1{fill:url(#lkg)}.lk .lk-m2{fill:#0c2a52}.lk .lk-fx{fill:#2d6be4}.lk .lk-word{fill:#10141f}
-[data-theme="dark"] .lk .lk-m1,[data-theme="dark"] .lk .lk-m2,[data-theme="dark"] .lk .lk-fx,[data-theme="dark"] .lk .lk-word{fill:#fff}
+.lk .lk-line,.lk .lk-word{fill:#0a1226}.lk .lk-tip{fill:#1f63e0}
+[data-theme="dark"] .lk .lk-line,[data-theme="dark"] .lk .lk-word{fill:#ffffff}[data-theme="dark"] .lk .lk-tip{fill:#4d8dff}
 .back{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;padding:9px 16px;border:1px solid var(--hair);border-radius:100px;background:var(--card)}
 main{max-width:860px;margin:0 auto;padding:56px 24px 80px}
 .k{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-3)}
@@ -45,19 +45,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lkg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a2c4d"/><stop offset=".55" stop-color="#2d6be4"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs></svg>
-<header class="top"><div class="w"><a href="index.html" aria-label="FXDARWISH home"><svg class="lk" viewBox="115 433 875 214" role="img" aria-label="FXDARWISH - Trading with Precision">
-        <polygon class="lk-m1" points="242.84 489.4 165.74 489.4 165.74 564.42 115.73 514.41 115.73 439.39 192.83 439.39 242.84 489.4"/>
-        <polygon class="lk-m2" points="294.02 540.58 294.02 640.61 193.93 640.61 143.92 590.6 244.04 590.6 244.04 490.59 294.02 540.58"/>
-        <path class="lk-fx" d="M393.54,472.81v14.88h-30.47s0,5.4,0,5.44c0,.14,0,10.5,0,10.64h22.8v14.45h-22.8v30.85h-18.21v-76.26h48.68Z"/>
-        <path class="lk-fx" d="M455.02,549.08l-15.23-23.36-13.42,23.36h-20.67l23.97-38.78-24.5-37.48h21.2l15.02,23.03,13.21-23.03h20.67l-23.75,38.46,24.71,37.8h-21.2Z"/>
-        <path class="lk-word" d="M536.53,477.59c5.89,3.19,10.45,7.66,13.69,13.42,3.23,5.76,4.85,12.4,4.85,19.94s-1.62,14.09-4.85,19.88c-3.23,5.8-7.81,10.28-13.74,13.47-5.93,3.19-12.8,4.78-20.61,4.78h-28.02v-76.26h28.02c7.88,0,14.77,1.59,20.67,4.78ZM530.78,527.24c3.84-3.84,5.75-9.27,5.75-16.29s-1.92-12.49-5.75-16.4c-3.84-3.91-9.2-5.87-16.08-5.87h-8.63v44.32h8.63c6.89,0,12.25-1.92,16.08-5.76Z"/>
-        <path class="lk-word" d="M612.79,537.01h-25.01l-4.01,12.07h-17.08l24.24-68.33h18.9l24.24,68.33h-17.27l-4.01-12.07ZM608.59,524.16l-8.3-25.02-8.21,25.02h16.51Z"/>
-        <path class="lk-word" d="M679.87,549.08l-13.93-25.8h-3.91v25.8h-16.32v-68.33h27.39c5.28,0,9.78.94,13.51,2.82,3.72,1.88,6.51,4.46,8.35,7.74,1.84,3.28,2.77,6.93,2.77,10.95,0,4.54-1.26,8.6-3.77,12.17-2.51,3.57-6.22,6.1-11.12,7.59l15.46,27.06h-18.42ZM662.02,511.5h10.12c2.99,0,5.23-.75,6.73-2.24,1.49-1.49,2.24-3.6,2.24-6.33s-.75-4.64-2.24-6.13c-1.5-1.49-3.74-2.24-6.73-2.24h-10.12v16.94Z"/>
-        <path class="lk-word" d="M805.65,480.74l-17.47,68.33h-19.76l-10.69-44.97-11.07,44.97h-19.76l-16.99-68.33h17.47l9.64,49.74,11.93-49.74h17.94l11.45,49.74,9.74-49.74h17.56Z"/>
-        <path class="lk-word" d="M833.6,480.74v68.33h-16.32v-68.33h16.32Z"/>
-        <path class="lk-word" d="M857.9,546.7c-3.79-1.58-6.82-3.93-9.09-7.03-2.27-3.1-3.46-6.84-3.59-11.21h16.96c.25,2.47,1.09,4.36,2.52,5.66,1.43,1.3,3.29,1.95,5.59,1.95s4.22-.55,5.59-1.66c1.37-1.11,2.05-2.65,2.05-4.61,0-1.65-.54-3.01-1.63-4.09-1.09-1.08-2.42-1.96-4.01-2.66-1.58-.7-3.84-1.49-6.76-2.38-4.23-1.33-7.67-2.66-10.34-3.99-2.67-1.33-4.97-3.29-6.9-5.89-1.93-2.6-2.89-5.99-2.89-10.17,0-6.21,2.2-11.07,6.62-14.59,4.41-3.52,10.16-5.27,17.24-5.27s13.01,1.76,17.43,5.27c4.41,3.52,6.77,8.41,7.08,14.68h-17.24c-.13-2.15-.9-3.85-2.33-5.08-1.43-1.24-3.26-1.85-5.5-1.85-1.93,0-3.48.52-4.66,1.57-1.18,1.05-1.77,2.55-1.77,4.51,0,2.15.99,3.83,2.98,5.04,1.99,1.2,5.09,2.5,9.32,3.9,4.22,1.46,7.66,2.85,10.3,4.18,2.64,1.33,4.92,3.26,6.85,5.8,1.92,2.54,2.89,5.8,2.89,9.79s-.95,7.26-2.84,10.36c-1.9,3.1-4.65,5.58-8.25,7.41-3.6,1.84-7.86,2.76-12.77,2.76s-9.07-.79-12.86-2.38Z"/>
-        <path class="lk-word" d="M964.27,480.74v68.33h-16.32v-28.13h-25.39v28.13h-16.32v-68.33h16.32v26.77h25.39v-26.77h16.32Z"/>
-      </svg></a><a class="back" href="index.html">&larr; Back to site</a></div></header>
+<header class="top"><div class="w"><a href="index.html" aria-label="FXDARWISH home"><svg class="lk" viewBox="0 0 749 111.6" role="img" aria-label="FXDARWISH - Trading with Precision"><path class="lk-line" d="M49.24 94.53L62.04 68.92L83.38 111.60L124.41 29.55L111.28 29.55L83.38 85.36L62.04 42.68L49.24 68.29L32.17 34.14L0.00 98.48L13.12 98.48L32.17 60.39ZM152.57 79.27L165.70 79.27L140.84 29.55L136.73 29.55L127.71 29.55Z"/><path class="lk-tip" d="M126.06 0.00L112.99 26.14L139.13 26.14Z"/><path class="lk-word" d="M197.7 98.5V38.5H244.8V51.6H214.7V98.5ZM213.5 77.9V64.8H241.2V77.9ZM245.4 98.5 271.6 62 271.5 74.1 246.3 38.5H265.4L281.5 61.7L273.4 61.8L289.2 38.5H307.6L282.4 73.4V61.4L309 98.5H289.4L273 74H280.8L264.7 98.5ZM313.5 98.5V38.5H341.9Q351.8 38.5 359.4 42.2Q366.9 45.8 371.1 52.5Q375.4 59.2 375.4 68.5Q375.4 77.6 371.1 84.4Q366.9 91.1 359.4 94.8Q351.8 98.5 341.9 98.5ZM330.5 84.9H341.2Q346.3 84.9 350.1 83Q354 81.1 356.1 77.3Q358.2 73.6 358.2 68.5Q358.2 63.2 356.1 59.6Q354 55.9 350.1 53.9Q346.3 52 341.2 52H330.5ZM378.2 98.5 405.4 38.5H413.9L441.1 98.5H432.1L407.9 43.3H411.3L387 98.5ZM389.8 83.5 392.1 76.6H425.9L428.4 83.5ZM449.7 98.5V38.5H473.1Q484.8 38.5 491.5 44Q498.2 49.5 498.2 59.4Q498.2 65.9 495.2 70.6Q492.2 75.2 486.6 77.7Q481 80.2 473.1 80.2H454.5L458.3 76.3V98.5ZM489.9 98.5 474.6 76.7H483.8L499.2 98.5ZM458.3 77.1 454.5 72.9H472.9Q481.1 72.9 485.4 69.4Q489.6 65.8 489.6 59.4Q489.6 53 485.4 49.4Q481.1 45.9 472.9 45.9H454.5L458.3 41.6ZM525.6 98.5 505.5 38.5H514.3L532.8 93.8H528.3L547.4 38.5H555.3L574 93.8H569.7L588.4 38.5H596.5L576.5 98.5H567.5L550 47.1H552.3L534.7 98.5ZM608 98.5V38.5H616.5V98.5ZM651.7 99.2Q644.9 99.2 638.6 97.1Q632.4 95 628.8 91.6L631.9 84.9Q635.4 87.9 640.7 89.9Q646 91.9 651.7 91.9Q657 91.9 660.2 90.7Q663.5 89.5 665 87.4Q666.6 85.3 666.6 82.6Q666.6 79.5 664.5 77.6Q662.5 75.8 659.3 74.6Q656.1 73.4 652.2 72.6Q648.4 71.7 644.5 70.6Q640.6 69.4 637.4 67.6Q634.2 65.8 632.2 62.8Q630.2 59.7 630.2 54.9Q630.2 50.3 632.7 46.4Q635.1 42.5 640.2 40.1Q645.3 37.8 653.2 37.8Q658.4 37.8 663.6 39.2Q668.7 40.5 672.5 43.1L669.6 50Q665.8 47.4 661.5 46.2Q657.2 45.1 653.2 45.1Q648.1 45.1 644.9 46.4Q641.6 47.6 640.1 49.8Q638.6 51.9 638.6 54.6Q638.6 57.8 640.6 59.6Q642.6 61.5 645.9 62.6Q649.1 63.8 652.9 64.7Q656.8 65.6 660.7 66.7Q664.6 67.8 667.8 69.6Q671 71.4 673 74.4Q675 77.4 675 82.1Q675 86.6 672.5 90.5Q670 94.4 664.8 96.8Q659.6 99.2 651.7 99.2ZM730.2 98.5V38.5H738.8V98.5ZM687.2 98.5V38.5H695.7V98.5ZM694.9 71.7V64.3H731V71.7Z"/></svg></a><a class="back" href="index.html">&larr; Back to site</a></div></header>
 <main>
   <span class="k">Legal</span>
   <h1>Privacy Policy</h1>
@@ -95,6 +83,6 @@ footer a{color:var(--muted)}
     <p>We may update this policy. The latest version will always be on this page, with the date above.</p>
   </div>
 </main>
-<footer><span>&copy; 2026 FXDARWISH</span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@fxdarwish.com">info@fxdarwish.com</a></footer>
+<footer><span>&copy; 2027 FXDARWISH</span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@fxdarwish.com">info@fxdarwish.com</a></footer>
 </body>
 </html>
