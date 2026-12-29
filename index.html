@@ -887,7 +887,6 @@ nav.main{gap:24px}nav.main a,.hcta{white-space:nowrap}
   <canvas id="bg"></canvas>
 
   <section class="hero">
-    <a class="ye-pill" id="ye-pill" href="#year-end"><span class="pd"></span><span id="ye-pill-txt">Year-end enrollment is open</span><span class="go">See offer →</span></a>
     <span class="eyebrow">Institutional Trading Education</span>
     <h1 class="h1"><span class="ln"><span>Trading with</span></span><span class="ln"><span><em>Precision</em></span></span></h1>
     <p class="sub">Liquidity price action concepts - taught the way the market actually moves, not the way retail indicators guess.</p>
@@ -1024,43 +1023,6 @@ nav.main{gap:24px}nav.main a,.hcta{white-space:nowrap}
       </div>
     </section>
 
-    <!-- ═══ YEAR-END OFFER ═══ Edit the deadline in data-deadline and the prices below -->
-    <section class="sec ye" id="year-end" data-deadline="2026-12-31T23:59:59+02:00" aria-label="Year-end enrollment offer">
-      <div class="wrap">
-        <div class="ye-card reveal" id="ye-card">
-          <div class="ye-orb o1"></div><div class="ye-orb o2"></div><div class="ye-orb o3"></div>
-          <div class="ye-gridbg"></div>
-          <div class="ye-glass">
-            <div class="ye-spot"></div>
-            <div class="ye-l">
-              <span class="ye-tag"><span class="pd"></span>Year-end enrollment · closes Dec 31</span>
-              <h2 class="ye-h">Close <span class="old">2026</span>.<br>Open <em>2027</em> with a system.</h2>
-              <p class="ye-p">Stop carrying the same mistakes into a new year. Lock in the full FXD course at the year-end price - all 12 modules, 1-on-1 onboarding, and the private community, yours for life.</p>
-              <div class="ye-price"><s>$999</s><b><span class="cur">$</span>799</b><span class="per">once · lifetime</span></div>
-              <div class="ye-cta">
-                <a class="btn btn-primary" href="https://wa.me/96181824829?text=Hi%20FXDARWISH%2C%20I%20want%20to%20claim%20the%20year-end%20course%20offer" target="_blank" rel="noopener">Claim year-end price<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                <a class="btn btn-ghost" href="#course">What's included</a>
-              </div>
-            </div>
-            <div class="ye-r">
-              <div class="ye-lab"><span>Offer ends in</span><span class="lv">Live</span></div>
-              <div class="ye-cd">
-                <div><b id="ye-d">--</b><span>Days</span></div>
-                <div><b id="ye-h">--</b><span>Hours</span></div>
-                <div><b id="ye-m">--</b><span>Min</span></div>
-                <div><b id="ye-s">--</b><span>Sec</span></div>
-              </div>
-              <div class="ye-term">
-                <div><span class="k">&gt; session</span> FY<span id="ye-y">2026</span> · <span class="g">closing</span></div>
-                <div style="display:flex;justify-content:space-between"><span><span class="k">&gt; year</span> elapsed</span><span id="ye-pct">--%</span></div>
-                <div class="ye-bar"><i id="ye-bar"></i></div>
-                <div style="margin-top:8px"><span class="k">&gt; next</span> 2027 · <span class="g">trade with precision</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="sec" id="course">
       <div class="wrap">
@@ -1620,42 +1582,6 @@ nav.main{gap:24px}nav.main a,.hcta{white-space:nowrap}
 })();
 </script>
 <script>
-/* YEAR-END OFFER - countdown, year progress, spotlight. Auto-hides after the deadline. */
-(function(){
-  var sec=document.getElementById('year-end'); if(!sec) return;
-  var pill=document.getElementById('ye-pill'), pillTxt=document.getElementById('ye-pill-txt');
-  var end=new Date(sec.getAttribute('data-deadline')).getTime();
-  var E={d:document.getElementById('ye-d'),h:document.getElementById('ye-h'),m:document.getElementById('ye-m'),s:document.getElementById('ye-s')};
-  var bar=document.getElementById('ye-bar'), pct=document.getElementById('ye-pct'), yEl=document.getElementById('ye-y');
-  function pad(n){return n<10?'0'+n:''+n;}
-  function set(el,v){ if(!el||el.textContent===v) return; el.textContent=v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
-  function over(){ sec.classList.add('ye-over'); if(pill) pill.classList.add('ye-over'); }
-  function year(){
-    var now=new Date(), y=now.getFullYear(), a=new Date(y,0,1), b=new Date(y+1,0,1);
-    var p=Math.min(100,(now-a)/(b-a)*100);
-    if(yEl) yEl.textContent=y;
-    if(pct) pct.textContent=p.toFixed(1)+'%';
-    if(bar) bar.style.width=p+'%';
-  }
-  var iv;
-  function tick(){
-    var left=end-Date.now();
-    if(isNaN(end)||left<=0){ over(); clearInterval(iv); return; }
-    var d=Math.floor(left/864e5), h=Math.floor(left/36e5)%24, m=Math.floor(left/6e4)%60, s=Math.floor(left/1e3)%60;
-    set(E.d,pad(d)); set(E.h,pad(h)); set(E.m,pad(m)); set(E.s,pad(s));
-    if(pillTxt) pillTxt.textContent = d>0 ? ('Year-end offer · '+d+(d===1?' day':' days')+' left') : 'Year-end offer · ends today';
-  }
-  tick(); year(); iv=setInterval(tick,1000); setInterval(year,60000);
-
-  var card=document.getElementById('ye-card');
-  if(card && window.matchMedia('(pointer:fine)').matches){
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect();
-      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
-      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
-    });
-  }
-})();
 </script>
 <script>
 /* SITE-WIDE LIGHT SWEEP: sweeps once as each card enters view, again on hover, and on a slow loop for CTAs */
@@ -1695,7 +1621,7 @@ nav.main{gap:24px}nav.main a,.hcta{white-space:nowrap}
 (function(){
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('offscreen',!e.isIntersecting); }); },{rootMargin:'100px'});
-  document.querySelectorAll('.marq,#year-end,.hero,.fc').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.marq,.hero,.fc').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
