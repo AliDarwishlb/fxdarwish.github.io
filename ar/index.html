@@ -1396,17 +1396,19 @@ html[lang="ar"] .tc .av{font-family:'Cairo',sans-serif;font-size:16px}
     gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(0.14,'rgba(150,190,255,.95)'); gg.addColorStop(0.4,'rgba(60,120,255,.32)'); gg.addColorStop(1,'rgba(40,100,255,0)'); gx.fillStyle=gg; gx.fillRect(0,0,128,128);
     var tip=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthTest:false,depthWrite:false,toneMapped:false})); tip.scale.set(52,52,1); tip.visible=false; mark.add(tip);
     peakMat.emissive=new THREE.Color(0x1a4dff); peakMat.emissiveIntensity=0;
-    /* light pulse: the whole mark stays on screen, a light runs along the line and the peak answers */
-    var lamp=new THREE.PointLight(0x8fb8ff,0,1.1,1.5); mark.add(lamp);
-    var TRAVEL=3,LOOP=5.2,t0=null,HIT=TRAVEL*(1-Math.cbrt((1-(LINE_L+30)/TOTAL)*2)/2);
-    function ease(x){ return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+    var DRAW=3.6,HOLD=9,ERASE=1.5,GAP=0.35,LOOP=DRAW+HOLD+ERASE+GAP,t0=null;
+    function ease(x){ return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+    /* returns how far the mark is turned away while it draws (1 = start, 0 = settled) */
     mark.userData.draw=function(t){
-      range(0,TOTAL);
-      if(t0===null&&(t>4||document.body.classList.contains('ready'))) t0=t+0.6;
-      var c=t0===null||t<t0?-1:(t-t0)%LOOP, on=c>=0&&c<TRAVEL?cl(c/0.25)*cl((TRAVEL-c)/0.3):0, q=tipAt(TOTAL*ease(cl(c/TRAVEL)));
-      tip.visible=on>0.01; tip.position.set(q[0],-q[1],0); tip.material.opacity=on;
-      lamp.position.set(q[0],-q[1],45); lamp.intensity=on*3;
-      peakMat.emissiveIntensity=c>HIT?0.6*Math.exp(-(c-HIT)*1.5):0; return 0;
+      if(t0===null){ if(!document.body.classList.contains('ready')&&t<4){ range(0,0); return 1; } t0=t+0.15; }
+      var c=(t-t0)%LOOP; if(c<0){ range(0,0); return 1; }
+      var turn=0,lit=0,b;
+      if(c<DRAW){ b=TOTAL*ease(c/DRAW); range(0,b); var q=tipAt(b); tip.visible=b>2; tip.position.set(q[0],-q[1],0); tip.material.opacity=cl((DRAW-c)/0.3); turn=Math.pow(1-c/DRAW,2);
+        lit=b>LINE_L?1:0; }
+      else if(c<DRAW+HOLD){ range(0,TOTAL); tip.visible=false; lit=Math.max(0,1-(c-DRAW)/1.4); }
+      else if(c<DRAW+HOLD+ERASE){ var e=ease((c-DRAW-HOLD)/ERASE); range(TOTAL*e,e>=0.99?0:TOTAL); tip.visible=false; turn=e*e; }
+      else { range(0,0); turn=1; }
+      peakMat.emissiveIntensity=lit*0.32; return turn;
     };
     if(reduced) range(0,TOTAL);
     mark.scale.setScalar(BASE);
